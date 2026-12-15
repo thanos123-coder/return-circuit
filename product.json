@@ -1,0 +1,34 @@
+{
+  "name": "Return Circuit",
+  "slug": "return-circuit",
+  "job": "Group returns into the fewest feasible drop-offs using package-specific counter rules, dates and available trips.",
+  "category": "Household logistics",
+  "color": "#116653",
+  "tint": "#e1f3eb",
+  "story": "Casey has two returns and three planned errands. One counter accepts a printed label, another scans a code and a third accepts both. If the third visit falls before both deadlines, Casey can prepare the two packages for one stop.",
+  "tables": {
+    "returns": "Give each parcel a unique parcel code, required carrier and service labels, inclusive last day byDate in YYYY-MM-DD and a prep note.",
+    "stops": "Enter a unique stop for each planned visit, day in YYYY-MM-DD and a place name. Two visits to one place are separate options.",
+    "services": "Each row links stop to one accepted carrier and service pair. Keep the two labels together to avoid assuming every combination works."
+  },
+  "method": "Build eligible stops for each parcel using exact service pairs and visit dates. Separate parcels without a match. Search subsets of up to 16 stops by increasing size until all remaining parcels are covered. Prefer earlier visits, then stop codes. Assign each parcel to its earliest chosen compatible stop.",
+  "handoff": "Take itinerary for stop counts and packing for parcel-specific preparation. Review unmatched before making an extra trip. Confirm counter hours, then remove a cancelled stop and run again.",
+  "limits": "The plan uses supplied cutoffs and independently confirmed counter capabilities. It ignores detours, queues, capacity and any unlisted restrictions.",
+  "checks": "One joint counter beats two separate visits. Moving it past the first deadline forces two stops. A carrier accepting codes elsewhere cannot use an unrelated service pair.",
+  "pilot": "Compare with the stops you would have made manually. Count visits saved and parcels refused at the counter.",
+  "review": {
+    "change": "Every stop budget that improves the deadline margin now includes a parcel list grouped by visit, with service, cutoff and days left.",
+    "guide": "Choose a row in stopTradeoffs, filter packingByBudget by its stops count and pack each visit together. Match parcel codes to packing for preparation instructions.",
+    "test": "With an overdue Hat left unmatched, Boots and Bag go to C on the one-stop trip. Choosing two stops sends Boots to A and Bag to B with two and three days left.",
+    "limit": "Unmatched parcels stay off every packing list. Long preparation notes are kept once in packing."
+  },
+  "upgrade": {
+    "table": "stopTradeoffs",
+    "title": "Trade extra stops for time",
+    "guide": "Compare minimumDaysLeft across the listed stop combinations. Each extra row improves the tightest parcel’s margin. Any unmatched parcels still need another arrangement.",
+    "example": "Stop C alone leaves Boots zero days. Using A and B raises the minimum margin to two days.",
+    "change": "The stop comparison finds the largest minimum cutoff margin for each useful number of visits.",
+    "limit": "Only matching parcels count toward the margin. Queue times and processing delays remain outside the calculation."
+  },
+  "tip": "Check the earliest compatible visit for each late parcel. Bringing the errand forward helps only if that counter accepts both the carrier and the service."
+}

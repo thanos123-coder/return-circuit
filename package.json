@@ -1,0 +1,19 @@
+{
+  "name": "return-circuit",
+  "version": "0.2.0",
+  "description": "Group returns into the fewest feasible drop-offs using package-specific counter rules, dates and available trips.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "return-circuit": "cli.mjs"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs --check && node --test",
+    "demo": "node cli.mjs --demo"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "title": "The bag deadline moves forward",
+  "note": "Move the Bag cutoff to June 3. The first compatible South visit is June 4, so only Boots can join the itinerary.",
+  "input": {
+    "returns": [
+      {
+        "parcel": "Boots",
+        "carrier": "North",
+        "service": "label",
+        "byDate": "2026-06-05",
+        "prep": "Attach printed label"
+      },
+      {
+        "parcel": "Bag",
+        "carrier": "South",
+        "service": "code",
+        "byDate": "2026-06-03",
+        "prep": "Bring scan code"
+      }
+    ],
+    "stops": [
+      {
+        "stop": "A",
+        "day": "2026-06-03",
+        "place": "Station"
+      },
+      {
+        "stop": "B",
+        "day": "2026-06-04",
+        "place": "Newsstand"
+      },
+      {
+        "stop": "C",
+        "day": "2026-06-05",
+        "place": "Market"
+      }
+    ],
+    "services": [
+      {
+        "stop": "A",
+        "carrier": "North",
+        "service": "label"
+      },
+      {
+        "stop": "B",
+        "carrier": "South",
+        "service": "code"
+      },
+      {
+        "stop": "C",
+        "carrier": "North",
+        "service": "label"
+      },
+      {
+        "stop": "C",
+        "carrier": "South",
+        "service": "code"
+      }
+    ]
+  },
+  "table": "unmatched",
+  "expected": [
+    {
+      "parcel": "Bag",
+      "carrier": "South",
+      "service": "code",
+      "byDate": "2026-06-03",
+      "prep": "Bring scan code",
+      "earliestStop": "B",
+      "earliestDay": "2026-06-04",
+      "daysLate": 1,
+      "reason": "Matching counters are after the cutoff"
+    }
+  ]
+}
